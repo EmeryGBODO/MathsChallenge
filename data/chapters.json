@@ -1,0 +1,254 @@
+[
+  {
+    "id": "4e-01",
+    "bank": "4e",
+    "title": " Bases du calcul",
+    "number": 1,
+    "count": 20
+  },
+  {
+    "id": "4e-02",
+    "bank": "4e",
+    "title": " Nombres rationnels",
+    "number": 2,
+    "count": 30
+  },
+  {
+    "id": "4e-03",
+    "bank": "4e",
+    "title": " Puissances et nombres décimaux",
+    "number": 3,
+    "count": 22
+  },
+  {
+    "id": "4e-04",
+    "bank": "4e",
+    "title": " Arithmétique",
+    "number": 4,
+    "count": 18
+  },
+  {
+    "id": "4e-05",
+    "bank": "4e",
+    "title": " Calcul littéral",
+    "number": 5,
+    "count": 25
+  },
+  {
+    "id": "4e-06",
+    "bank": "4e",
+    "title": " Équations et inéquations",
+    "number": 6,
+    "count": 20
+  },
+  {
+    "id": "4e-07",
+    "bank": "4e",
+    "title": " Géométrie plane",
+    "number": 7,
+    "count": 45
+  },
+  {
+    "id": "4e-08",
+    "bank": "4e",
+    "title": " Géométrie dans l'espace",
+    "number": 8,
+    "count": 25
+  },
+  {
+    "id": "4e-09",
+    "bank": "4e",
+    "title": " Applications du plan",
+    "number": 9,
+    "count": 30
+  },
+  {
+    "id": "4e-10",
+    "bank": "4e",
+    "title": " Proportionnalité",
+    "number": 10,
+    "count": 20
+  },
+  {
+    "id": "4e-11",
+    "bank": "4e",
+    "title": " Statistiques",
+    "number": 11,
+    "count": 25
+  },
+  {
+    "id": "4e-12",
+    "bank": "4e",
+    "title": " Raisonnement et défis",
+    "number": 12,
+    "count": 20
+  },
+  {
+    "id": "2c-01",
+    "bank": "2c",
+    "title": " Raisonnement logique",
+    "number": 1,
+    "count": 25
+  },
+  {
+    "id": "2c-02",
+    "bank": "2c",
+    "title": " Nombres réels, intervalles et calculs",
+    "number": 2,
+    "count": 25
+  },
+  {
+    "id": "2c-03",
+    "bank": "2c",
+    "title": " Polynômes et fractions rationnelles",
+    "number": 3,
+    "count": 20
+  },
+  {
+    "id": "2c-04",
+    "bank": "2c",
+    "title": " Équations, inéquations et systèmes",
+    "number": 4,
+    "count": 25
+  },
+  {
+    "id": "2c-05",
+    "bank": "2c",
+    "title": " Généralités sur les fonctions",
+    "number": 5,
+    "count": 30
+  },
+  {
+    "id": "2c-06",
+    "bank": "2c",
+    "title": " Applications, injections et bijections",
+    "number": 6,
+    "count": 20
+  },
+  {
+    "id": "2c-07",
+    "bank": "2c",
+    "title": " Fonctions de référence",
+    "number": 7,
+    "count": 25
+  },
+  {
+    "id": "2c-08",
+    "bank": "2c",
+    "title": " Statistiques",
+    "number": 8,
+    "count": 15
+  },
+  {
+    "id": "2c-09",
+    "bank": "2c",
+    "title": " Configurations de l'espace",
+    "number": 9,
+    "count": 20
+  },
+  {
+    "id": "2c-10",
+    "bank": "2c",
+    "title": " Vecteurs du plan",
+    "number": 10,
+    "count": 20
+  },
+  {
+    "id": "2c-11",
+    "bank": "2c",
+    "title": " Droites et cercles dans un repère",
+    "number": 11,
+    "count": 20
+  },
+  {
+    "id": "2c-12",
+    "bank": "2c",
+    "title": " Transformations du plan",
+    "number": 12,
+    "count": 20
+  },
+  {
+    "id": "2c-13",
+    "bank": "2c",
+    "title": " Angles et trigonométrie",
+    "number": 13,
+    "count": 20
+  },
+  {
+    "id": "2c-14",
+    "bank": "2c",
+    "title": " Produit scalaire",
+    "number": 14,
+    "count": 15
+  },
+  {
+    "id": "cg-01",
+    "bank": "cg",
+    "title": " Le Bénin",
+    "number": 1,
+    "count": 30
+  },
+  {
+    "id": "cg-02",
+    "bank": "cg",
+    "title": " L’Afrique",
+    "number": 2,
+    "count": 30
+  },
+  {
+    "id": "cg-03",
+    "bank": "cg",
+    "title": " Géographie du monde",
+    "number": 3,
+    "count": 30
+  },
+  {
+    "id": "cg-04",
+    "bank": "cg",
+    "title": " Histoire, institutions et citoyenneté",
+    "number": 4,
+    "count": 30
+  },
+  {
+    "id": "cg-05",
+    "bank": "cg",
+    "title": " Sciences de la vie et environnement",
+    "number": 5,
+    "count": 30
+  },
+  {
+    "id": "cg-06",
+    "bank": "cg",
+    "title": " Physique, chimie et univers",
+    "number": 6,
+    "count": 30
+  },
+  {
+    "id": "cg-07",
+    "bank": "cg",
+    "title": " Langue française et littérature",
+    "number": 7,
+    "count": 30
+  },
+  {
+    "id": "cg-08",
+    "bank": "cg",
+    "title": " Informatique et technologie",
+    "number": 8,
+    "count": 30
+  },
+  {
+    "id": "cg-09",
+    "bank": "cg",
+    "title": " Sports et Jeux olympiques",
+    "number": 9,
+    "count": 30
+  },
+  {
+    "id": "cg-10",
+    "bank": "cg",
+    "title": " Arts, culture et vie quotidienne",
+    "number": 10,
+    "count": 30
+  }
+]
