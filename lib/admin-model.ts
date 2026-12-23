@@ -93,3 +93,5 @@ export function isAdminData(x:unknown):x is AdminData{
  if(!x||typeof x!=='object')return false;const a=x as AdminData;
  return a.version===1&&(a.pin===null||!!a.pin&&typeof a.pin.salt==='string'&&/^[0-9a-f]{32}$/.test(a.pin.salt)&&typeof a.pin.hash==='string'&&/^[0-9a-f]{64}$/.test(a.pin.hash))&&Array.isArray(a.matches)&&a.matches.every(validMatch)&&new Set(a.matches.map(m=>m.id)).size===a.matches.length;
 }
+
+export function deleteMatches(data:AdminData,ids:readonly string[]):AdminData{const selected=new Set(ids);return {...data,matches:data.matches.filter(m=>!selected.has(m.id))}}

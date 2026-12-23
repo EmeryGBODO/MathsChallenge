@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createMatch,buzz,answerBuzz,validMatch,isAdminData,emptyAdmin,replaceQuestion,replacementPool,usedQuestions,startMatch,gradeTurn,turnMax,turnRubric,playerScore,finishMatch,reopenMatch,winner,gradedCount,PLAYERS} from '../lib/admin-model.ts';
+import {createMatch,deleteMatches,buzz,answerBuzz,validMatch,isAdminData,emptyAdmin,replaceQuestion,replacementPool,usedQuestions,startMatch,gradeTurn,turnMax,turnRubric,playerScore,finishMatch,reopenMatch,winner,gradedCount,PLAYERS} from '../lib/admin-model.ts';
 import {RUBRICS,RUBRIC_INFO,emptyData,isBackup} from '../lib/model.ts';
 const players={'4e':'A','2c':'B'};
 test('Match équilibré : 56 tours, deux participants, 500 points et aucune répétition interne',()=>{
@@ -21,3 +21,5 @@ test('Notation sans double comptage, score partiel, fin et correction',()=>{
 test('Compatibilité V1 et rejet de sauvegarde organisateur invalide',()=>{assert.ok(isBackup(emptyData()));const m=createMatch('X',players,[]);assert.ok(!validMatch({...m,turns:m.turns.slice(1)}));assert.ok(!isAdminData({...emptyAdmin(),matches:[m,m]}))});
 
 test('Alternance et droit de réponse collectif',()=>{for(const p of PLAYERS){let m=startMatch(createMatch('X',players,[],true,p));assert.equal(m.turns[0].player,p);assert.notEqual(m.turns[20].player,p);assert.equal(m.turns[38].player,p);const t=m.turns[46];m=buzz(m,t.id,'4e');m=answerBuzz(m,t.id,false);assert.equal(m.turns[46].buzzer,'2c');assert.ok(validMatch(m));m=answerBuzz(m,t.id,true);assert.equal(playerScore(m,'2c').total,10);assert.equal(playerScore(m,'4e').total,0);assert.ok(validMatch(m));m=answerBuzz(m,t.id,true);assert.equal(playerScore(m,'2c').total,10);m=gradeTurn(m,t.id,null);assert.equal(playerScore(m,'2c').total,0);m=answerBuzz(answerBuzz(buzz(m,t.id,'2c'),t.id,false),t.id,false);assert.equal(m.turns[46].points,0);assert.ok(validMatch(m));}});
+
+test("Suppression individuelle, groupée et totale sans toucher au PIN",()=>{const a=createMatch("A",players,[]),b=createMatch("B",players,[]),c=createMatch("C",players,[]);const pin={salt:"salt",hash:"hash"};const state={...emptyAdmin(),pin,matches:[a,b,c]};assert.deepEqual(deleteMatches(state,[b.id]).matches,[a,c]);assert.deepEqual(deleteMatches(state,[a.id,c.id]).matches,[b]);assert.deepEqual(deleteMatches(state,[a.id,b.id,c.id]),{...state,matches:[]});assert.equal(state.matches.length,3);assert.equal(deleteMatches(state,["unknown"]).pin,pin);});
