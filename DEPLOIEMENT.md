@@ -1,43 +1,36 @@
-# Déploiement autonome — Maths Challenge V1
+# Déploiement autonome — Maths Challenge V2
 
-Le code source correspond à la V1 publiée (commit bb4a0b8fd89e7abd806ab98de6a01e89a8a9d9e1).
-Le dossier `out/` contient la version compilée de cette même V1, extraite de l'archive de production. La configuration d'hébergement spécifique à ChatGPT Sites a été retirée de la copie.
+La V2 conserve les données locales et les sauvegardes de la V1. Elle ajoute la génération locale de PDF et l'espace organisateur. Aucun service externe n'est requis pour le fonctionnement normal.
 
-## 1. Tester immédiatement
+## Tester la version compilée
 
-Prérequis : Node.js 22 ou plus récent.
-
-Ouvrir un terminal dans le dossier `maths-challenge` et exécuter :
+Prérequis : Node.js 22+ (24 recommandé). Dans le dossier maths-challenge :
 
 ```bash
 npm start
 ```
 
-Ouvrir http://localhost:3000. Cette commande utilise le dossier `out/` déjà fourni, sans installation de dépendances.
+Ouvrir http://localhost:3000. L'organisateur se connecte à http://localhost:3000/admin/. Le code à 4–8 chiffres est créé lors de la première ouverture. Ce PIN local protège seulement contre les accès accidentels.
 
-## 2. Développer et reconstruire
+## Reconstruire
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Ouvrir http://localhost:3000.
-
-Pour produire une nouvelle version, arrêter le serveur de développement, puis lancer :
+Pour la production, arrêter le serveur de développement, puis :
 
 ```bash
 npm run build
 npm start
 ```
 
-Le dossier `out/` est régénéré avec son service worker.
+Le dossier `out/` contient l'export Next.js statique et son service worker. Pour héberger, copier son **contenu** à la racine du domaine (les chemins sont absolus), sans conserver les anciens fichiers obsolètes. Les élèves peuvent continuer à utiliser leur ancienne progression si le domaine, protocole et port restent identiques.
 
-## 3. Hébergement statique (recommandé)
+## Nginx ou Apache
 
-Copier **le contenu** de `out/` à la racine du dossier web du domaine ou sous-domaine choisi. Aucun serveur Node, API, base de données distante ni variable d'environnement n'est nécessaire pour cet hébergement.
-
-Exemple de bloc Nginx, à adapter au domaine et au chemin des fichiers :
+Exemple de bloc Nginx (adapter le nom et le chemin, puis configurer HTTPS) :
 
 ```nginx
 server {
@@ -55,27 +48,21 @@ server {
         try_files $uri =404;
     }
 
-    location ~* ^/_next/static/ {
+    location ^~ /_next/static/ {
         expires 1y;
         add_header Cache-Control "public, immutable";
     }
 }
 ```
 
-Configurer ensuite HTTPS (certificat TLS valide et redirection HTTP vers HTTPS). HTTPS est requis pour le service worker hors localhost. Héberger à la racine d'un domaine/sous-domaine : le code actuel utilise des chemins absolus et n'est pas configuré pour un sous-chemin tel que /maths/.
+La racine et /admin/ doivent toutes deux servir leur index.html. Sur un hébergeur statique, utiliser `npm run build` comme commande et `out` comme dossier publié. HTTPS est nécessaire pour le service worker et le code PIN (Web Crypto) en production. Aucune variable d'environnement n'est nécessaire.
 
-## 4. Contenu et sauvegarde
+## Mise à jour V1 → V2
 
-- `app/` : interface responsive Next.js.
-- `data/questions.json` : les 900 questions avec réponses et astuces.
-- `data/chapters.json` : chapitres des trois banques.
-- `lib/model.ts` : règles de révision, barème et correction.
-- `lib/db.ts` : stockage IndexedDB.
-- `public/` : ressources et manifeste PWA.
-- `scripts/` : serveur statique et génération du cache hors ligne.
-- `tests/` : tests métier.
-- `out/` : version statique compilée, prête à publier.
+1. Sur l'ancien site, enregistrer une copie des progrès des élèves.
+2. Publier le contenu de `out/` de la V2 sur la même origine.
+3. Actualiser l'application en ligne (au besoin la fermer et la rouvrir pour mettre à jour le service worker).
+4. Vérifier les compteurs de progression, télécharger un bilan et ouvrir /admin/.
+5. Tester un match et l'installation hors ligne sur les téléphones.
 
-Les données de progression sont conservées par navigateur et par origine (domaine, protocole et port). En changeant de domaine ou d'appareil, exporter les sauvegardes JSON depuis l'ancien site puis les importer sur le nouveau.
-
-Le fonctionnement hors ligne dépend de la première ouverture réussie sous HTTPS et de la mise en cache des ressources. Tester l'installation et le mode hors ligne sur les téléphones des élèves. Le score des réponses équivalentes non reconnues automatiquement peut être validé manuellement.
+Ne pas effacer IndexedDB pour mettre à jour. Les matchs sont indépendants des profils élèves. En cas de changement d'origine, récupérer les deux sauvegardes sur le nouveau site. Une véritable authentification sécurisée ou une remontée automatique des progrès vers l’organisateur nécessiterait un backend.

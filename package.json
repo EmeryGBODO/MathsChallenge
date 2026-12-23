@@ -1,6 +1,6 @@
 {
   "name": "maths-challenge",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "node scripts/dev.mjs",
@@ -10,22 +10,23 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.8",
+    "framer-motion": "^12.23.0",
+    "jspdf": "4.2.1",
+    "katex": "^0.16.22",
+    "lucide-react": "^0.468.0",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "lucide-react": "^0.468.0",
-    "katex": "^0.16.22",
-    "framer-motion": "^12.23.0",
-    "@fontsource-variable/plus-jakarta-sans": "^5.2.8"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/katex": "^0.16.7",
+    "@types/node": "^22.0.0",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@types/node": "^22.0.0",
-    "@types/katex": "^0.16.7",
+    "postcss": "^8.5.0",
     "tailwindcss": "^4.1.0",
-    "@tailwindcss/postcss": "^4.1.0",
-    "postcss": "^8.5.0"
+    "typescript": "5.9.3"
   }
 }

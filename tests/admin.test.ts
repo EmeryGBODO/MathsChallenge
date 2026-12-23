@@ -1,0 +1,21 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createMatch,validMatch,isAdminData,emptyAdmin,replaceQuestion,replacementPool,usedQuestions,startMatch,gradeTurn,turnMax,turnRubric,playerScore,finishMatch,reopenMatch,winner,gradedCount,PLAYERS} from '../lib/admin-model.ts';
+import {RUBRICS,RUBRIC_INFO,emptyData,isBackup} from '../lib/model.ts';
+const players={'4e':'A','2c':'B'};
+test('Match équilibré : 66 tours, deux participants, 500 points et aucune répétition interne',()=>{
+ const m=createMatch('Test',players,[]);assert.ok(validMatch(m));assert.equal(m.turns.length,66);assert.equal(new Set(m.turns.map(t=>t.questionId)).size,66);
+ for(const p of PLAYERS){const turns=m.turns.filter(t=>t.player===p);assert.equal(turns.length,33);assert.equal(turns.reduce((n,t)=>n+turnMax(t),0),500);for(const r of RUBRICS)assert.equal(turns.filter(t=>turnRubric(t)===r).length,RUBRIC_INFO[r].count)}
+ assert.ok(isAdminData({...emptyAdmin(),matches:[m]}));
+});
+test('Évite les matchs précédents et remplace uniquement une question équivalente',()=>{
+ const m=createMatch('1',players,[]),other=createMatch('2',players,[m]),used=usedQuestions([m]);assert.ok(other.turns.every(t=>!used.has(t.questionId)));
+ const t=m.turns[0],newq=replacementPool(m,t,[other])[0],replaced=replaceQuestion(m,t.id,newq.id);assert.ok(validMatch(replaced));assert.equal(replaced.turns[0].questionId,newq.id);assert.equal(replaceQuestion(m,t.id,m.turns[1].questionId),m);assert.equal(replaceQuestion(startMatch(m),t.id,newq.id).turns[0].questionId,t.questionId);
+});
+test('Notation sans double comptage, score partiel, fin et correction',()=>{
+ let m=startMatch(createMatch('1',players,[]));const t=m.turns[0];assert.equal(gradeTurn(m,t.id,21),m);assert.equal(gradeTurn(m,t.id,-1),m);assert.equal(finishMatch(m).status,'running');
+ m=gradeTurn(m,t.id,5);m=gradeTurn(m,t.id,10);assert.equal(playerScore(m,'4e').total,10);assert.equal(gradedCount(m),1);
+ for(const t of m.turns)m=gradeTurn(m,t.id,t.player==='4e'?turnMax(t):0);
+ m=finishMatch(m);assert.equal(winner(m),'4e');assert.equal(playerScore(m,'4e').total,500);assert.ok(validMatch(m));assert.equal(gradeTurn(m,t.id,0),m);
+ m=gradeTurn(reopenMatch(m),t.id,0);assert.equal(playerScore(m,'4e').total,490);assert.equal(finishMatch(m).status,'completed');
+});
+test('Compatibilité V1 et rejet de sauvegarde organisateur invalide',()=>{assert.ok(isBackup(emptyData()));const m=createMatch('X',players,[]);assert.ok(!validMatch({...m,turns:m.turns.slice(1)}));assert.ok(!isAdminData({...emptyAdmin(),matches:[m,m]}))});
