@@ -16,7 +16,7 @@ Node.js 22 ou supérieur (Node 24 recommandé).
 - Bilan élève PDF A5 : activité, maîtrise par matière et chapitre, scores récents et priorités.
 - Espace organisateur à `/admin/`, accessible aussi depuis Profil et l'accueil initial.
 - Création du code PIN local à la première ouverture. Ce code n’est pas une authentification serveur ; les données et la banque de questions existent sur l’appareil.
-- Génération de matchs à deux participants : 33 questions et 500 points par élève, tours alternés, culture générale différente pour chaque élève et priorité aux questions non utilisées dans les anciens matchs. Si la banque est épuisée, des questions déjà utilisées seront réemployées.
+- Génération de matchs à deux participants : 56 questions au total et 500 points maximum par élève, alternance du premier joueur par rubrique de maths, culture générale commune au buzzer avec droit de réponse et priorité aux questions non utilisées dans les anciens matchs. Si la banque est épuisée, des questions déjà utilisées seront réemployées.
 - Sélection manuelle des questions équivalentes en préparation, fiches organisateur PDF A4, notation (correct/incorrect/partiel), chronomètre démarré par l'arbitre et résultats PDF A5. Le score ne dépend pas automatiquement du chronomètre : l'arbitre tranche.
 - Historique local des matchs. Les points et le statut sont sauvegardés à chaque action. Reprise au premier tour non noté ; le chronomètre est réinitialisé à la reprise.
 - Sauvegarde/récupération des matchs dans les paramètres organisateur, sans inclure le PIN dans le fichier.

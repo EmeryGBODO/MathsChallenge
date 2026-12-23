@@ -80,28 +80,28 @@ export function studentReport(fonts:FontData,profile:ProfileId,p:ProfileData,now
 export function matchSheet(fonts:FontData,m:Match){
  const r=new Report(fonts,'Fiche organisateur','a4');r.h1(m.name);r.text('Questions et corrigés · '+date(m.createdAt),11,false,MUTED);
  r.text(m.players['4e']+' (4e)  /  '+m.players['2c']+' (Seconde C)',12,true);
- r.text('33 questions par élève · 400 points de mathématiques + 100 points de culture générale. Les tours alternent entre les deux élèves.',10,false,MUTED);
+ r.text(m.turns.length===66?'Ancien format : 33 questions par élève.':'23 questions de maths par élève et 10 questions communes au buzzer. Mauvaise réponse : droit de réponse, sans pénalité.',10,false,MUTED);
  r.section('Barème');
  for(const rubric of RUBRICS){const info=RUBRIC_INFO[rubric];r.text(info.label+' : '+info.count+' × '+info.points+' pts = '+info.max+' pts · '+info.time+' s',10)}
  let lastRubric='';
  m.turns.forEach((t,i)=>{
   const rubric=turnRubric(t),q=turnQuestion(t);
   if(rubric!==lastRubric){r.section(RUBRIC_INFO[rubric].label);lastRubric=rubric}
-  r.question('Tour '+(i+1)+' · '+m.players[t.player]+' ('+PROFILES[t.player].label+')',q.question,q.answer,q.tip,'Livret : '+q.number+' · '+LEVELS[q.level]+' · '+turnMax(t)+' pts · '+turnTime(t)+' s  |  Points obtenus : ______');
+  r.question('Tour '+(i+1)+' · '+(t.shared?'Buzzer collectif':m.players[t.player]+' ('+PROFILES[t.player].label+')'),q.question,q.answer,q.tip,'Livret : '+q.number+' · '+LEVELS[q.level]+' · '+turnMax(t)+' pts · '+turnTime(t)+' s  |  Points obtenus : ______');
  });
  return r.finish();
 }
 export function matchResultsReport(fonts:FontData,m:Match){
  const r=new Report(fonts,'Résultats du match');r.h1(m.name);r.text(date(m.finishedAt??m.createdAt),10,false,MUTED);
- const w=winner(m);r.text(w==='tie'?'Égalité !':w?m.players[w]+' remporte le match.':'Match non terminé · '+gradedCount(m)+' / 66 tours notés',12,true,w?CORAL:MUTED);
+ const w=winner(m);r.text(w==='tie'?'Égalité !':w?m.players[w]+' remporte le match.':'Match non terminé · '+gradedCount(m)+' / '+m.turns.length+' tours notés',12,true,w?CORAL:MUTED);
  for(const p of PLAYERS){
   const s=playerScore(m,p);
-  r.ensure(47);r.section(m.players[p]+' · '+PROFILES[p].label);r.stat('Score total',s.total+' / 500',s.answered+' / 33 questions notées');
+  r.ensure(47);r.section(m.players[p]+' · '+PROFILES[p].label);r.stat('Score total',s.total+' / 500',m.turns.length===66?s.answered+' / 33 questions notées':'Maths et buzzer collectif');
   r.bar('Mathématiques',s.scores.F+s.scores.M+s.scores.D,400);r.bar('Culture générale',s.scores.cg,100,undefined,GREEN);
   for(const k of ['F','M','D'] as const)r.bar(RUBRIC_INFO[k].label,s.scores[k],RUBRIC_INFO[k].max);
  }
  r.next();r.section('Détail des points');
- m.turns.forEach((t,i)=>{const q=turnQuestion(t);r.ensure(20);r.text((i+1)+'. '+m.players[t.player]+' · '+(t.points===null?'Non notée':t.points+' / '+turnMax(t)+' pts'),10,true);r.text(q.question,9.5,false,MUTED)});
+ m.turns.forEach((t,i)=>{const q=turnQuestion(t);r.ensure(20);r.text((i+1)+'. '+(t.shared?(t.points===10?m.players[t.player]:'Buzzer collectif'):m.players[t.player])+' · '+(t.points===null?'Non notée':t.points+' / '+turnMax(t)+' pts'),10,true);r.text(q.question,9.5,false,MUTED)});
  return r.finish();
 }
 
