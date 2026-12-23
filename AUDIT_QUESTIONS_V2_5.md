@@ -1,0 +1,61 @@
+# Révision des formulations V2.5
+
+900 entrées parcourues; identifiants, niveaux, chapitres et astuces conservés. Relecture de formulation, sans certification exhaustive des faits, calculs ou temps de réponse.
+
+- 4e-007 : Quel est le signe du quotient d'un positif par un négatif ? → Quel est le signe du quotient d'un nombre strictement positif par un nombre strictement négatif ?
+- 4e-023 : Comment appelle-t-on le nombre du haut d'une fraction ? → Dans une fraction, comment appelle-t-on le nombre situé au-dessus de la barre de fraction ?
+- 4e-024 : Comment appelle-t-on le nombre du bas ? → Dans une fraction, comment appelle-t-on le nombre situé sous la barre de fraction ?
+- 4e-028 : Simplifier 6/9. → Écrire 6/9 sous forme de fraction irréductible.
+- 4e-067 : Écrire 0,004 sous la forme a × 10ⁿ avec a entier. → Écrire 0,004 sous la forme a × 10ⁿ, avec a entier compris entre 1 et 9.
+- 4e-137 : Quel lien unit diamètre d et rayon r ? → Quelle relation lie le diamètre d et le rayon r d'un cercle ?
+- 4e-139 : Qu'est-ce qu'un angle au centre ? → Dans un cercle, qu'est-ce qu'un angle au centre ?
+- 4e-148 : Quelle est la somme des angles d'un triangle ? → Quelle est la somme des angles intérieurs d'un triangle ?
+- 4e-154 : Comment appelle-t-on le point de concours des hauteurs ? → Comment appelle-t-on le point de concours des hauteurs d'un triangle ?
+- 4e-155 : Comment appelle-t-on le point de concours des médianes ? → Comment appelle-t-on le point de concours des médianes d'un triangle ?
+- 4e-157 : Si ABC est rectangle en A, quelle égalité donne Pythagore ? → Dans un triangle ABC rectangle en A, quelle égalité donne le théorème de Pythagore ?
+- 4e-166 : Les côtés de l'angle droit mesurent 3 et 4 cm. Quelle est l'hypoténuse ? → Dans un triangle rectangle, les côtés de l'angle droit mesurent 3 cm et 4 cm. Quelle est la longueur de l'hypoténuse ?
+- 4e-167 : Une hypoténuse mesure 13 cm et un autre côté 5 cm. Quel est le troisième côté ? → Dans un triangle rectangle, l'hypoténuse mesure 13 cm et un autre côté 5 cm. Quelle est la longueur du troisième côté ?
+- 4e-171 : Deux droites parallèles sont distantes de 6 cm. À quelle distance est leur parallèle médiane de chacune ? → Deux droites parallèles sont distantes de 6 cm. À quelle distance de chacune se trouve la droite parallèle située à mi-distance ?
+- 4e-196 : Une pyramide a une base de 12 cm² et une hauteur de 9 cm. Quel est son volume ? → Une pyramide a une base d'aire 12 cm² et une hauteur de 9 cm. Quel est son volume ?
+- 4e-205 : Une pyramide et un prisme ont la même aire de base et la même hauteur. Quel est le rapport de leurs volumes ? → Une pyramide et un prisme ont la même aire de base et la même hauteur. Quel est le quotient du volume de la pyramide par celui du prisme ?
+- 4e-209 : Quelle est l'image d'un point situé sur l'axe de symétrie ? → Quelle est l'image d'un point situé sur l'axe d'une symétrie orthogonale ?
+- 4e-224 : Quel est le milieu de [AB] si A(0 ; 0) et B(6 ; 4) ? → Quelles sont les coordonnées du milieu de [AB] si A(0 ; 0) et B(6 ; 4) ?
+- 4e-228 : L'image d'une droite par une symétrie centrale est-elle parallèle à cette droite ? → L'image d'une droite par une symétrie centrale est-elle parallèle à cette droite ? Réponse : Oui, éventuellement confondue avec elle. → Elle est parallèle à la droite initiale ou confondue avec elle.
+- 4e-255 : Une recette pour 4 personnes utilise 300 g de farine. Combien pour 10 personnes ? → Une recette pour 4 personnes utilise 300 g de farine. Quelle masse de farine faut-il pour 10 personnes, dans les mêmes proportions ?
+- 4e-263 : Comment calcule-t-on une fréquence ? → Comment calcule-t-on la fréquence d'une valeur dans une série statistique ?
+- 4e-277 : Deux élèves ont 10 et trois ont 15. Quelle est la moyenne ? → Deux élèves ont obtenu la note de 10 et trois la note de 15. Quelle est la moyenne des cinq notes ?
+- 4e-279 : Trois catégories ont des fréquences de 20 %, 35 % et f. Que vaut f ? → Une série statistique comporte exactement trois catégories de fréquences 20 %, 35 % et f. Que vaut f ?
+- 4e-282 : Comment appelle-t-on l'énoncé « si Q, alors P » ? → Dans le contexte de l'implication « si P, alors Q », comment appelle-t-on l'énoncé « si Q, alors P » ?
+- 4e-300 : Un entier est divisible par 6 s'il est divisible par 2 et 3. Le nombre 138 l'est-il ? → Le nombre 138 est-il divisible par 6 ?
+- 2c-081 : Dans un quotient, le zéro du dénominateur peut-il être solution ? → Une valeur de x qui annule le dénominateur d'une fraction rationnelle peut-elle appartenir à son domaine de définition ?
+- 2c-106 : Qu'est-ce que le maximum d'une fonction sur I ? → Qu'est-ce que le maximum d'une fonction f sur un intervalle I ?
+- 2c-107 : Qu'est-ce que le minimum d'une fonction sur I ? → Qu'est-ce que le minimum d'une fonction f sur un intervalle I ?
+- 2c-110 : Que donne un tableau de variations ? → Que donne un tableau de variations ? Réponse : Le sens des variations et les valeurs remarquables de f sur son domaine. → Le sens de variation de f sur les intervalles étudiés et, lorsqu'elles sont connues, ses valeurs aux bornes ou aux extrema.
+- 2c-118 : Si f est croissante et a < b, que peut-on dire de f(a) et f(b) ? → Si f est croissante sur un intervalle contenant a et b, avec a < b, que peut-on dire de f(a) et f(b) ?
+- 2c-120 : Si f(x) = 4 − x, à quelle abscisse coupe-t-elle l'axe des abscisses ? → À quelle abscisse la courbe de f(x) = 4 − x coupe-t-elle l'axe des abscisses ?
+- 2c-132 : Combien d'antécédents un élément de l'arrivée a-t-il par une bijection ? → Par une bijection, combien d'antécédents possède chaque élément de l'ensemble d'arrivée ?
+- 2c-133 : Quelle est la notation usuelle de la bijection réciproque de f ? → Quelle est la notation usuelle de la bijection réciproque d'une bijection f ?
+- 2c-158 : Calculer E(3,7). → Calculer la partie entière E(3,7).
+- 2c-159 : Calculer E(−2,4). → Calculer la partie entière E(−2,4).
+- 2c-169 : Résoudre E(x) = 4. → Résoudre E(x) = 4, où E désigne la fonction partie entière.
+- 2c-176 : Comment calcule-t-on l'étendue ? → Comment calcule-t-on l'étendue d'une série statistique ?
+- 2c-177 : Qu'est-ce que la variance d'une série ? → Qu'est-ce que la variance d'une série statistique ?
+- 2c-197 : Deux droites distinctes sont parallèles à une même troisième droite. Comment sont-elles ? → Deux droites distinctes sont parallèles à une même troisième droite. Quelle est leur position relative ?
+- 2c-241 : Quelle est l'équation du cercle de centre (2 ; −1) et de rayon 3 ? → Dans un repère orthonormé, quelle est l'équation du cercle de centre (2 ; −1) et de rayon 3 ?
+- 2c-243 : Identifier le centre et le rayon de x² + y² − 4x + 6y − 3 = 0. → Dans un repère orthonormé, déterminer le centre et le rayon du cercle d'équation x² + y² − 4x + 6y − 3 = 0.
+- 2c-245 : Deux cercles de rayons 3 et 5 ont leurs centres distants de 8. Quelle est leur position ? → Deux cercles de rayons 3 et 5 ont leurs centres distants de 8, dans la même unité. Quelle est leur position relative ?
+- 2c-268 : Dans quel intervalle choisit-on habituellement la mesure principale d'un angle orienté ? → Dans quel intervalle de longueur 2π, ouvert à gauche et fermé à droite, choisit-on la mesure principale d'un angle orienté ?
+- 2c-283 : Trouver la mesure principale de 7π/3. → Trouver la mesure principale de l'angle 7π/3 dans ]−π ; π].
+- 2c-292 : Quel est le signe du produit scalaire de deux vecteurs non nuls formant un angle obtus ? → Quel est le signe du produit scalaire de deux vecteurs non nuls formant un angle strictement supérieur à 90° et inférieur à 180° ?
+- 2c-299 : Dans ABC, AB = 5, AC = 7, BC = 6 et I est le milieu de [BC]. Calculer AI². → Dans un triangle ABC, AB = 5, AC = 7, BC = 6 et I est le milieu de [BC]. Calculer AI².
+- 2c-300 : Dans ABC, AB = 4, AC = 7 et Â = 60°. Calculer BC. → Dans un triangle ABC, AB = 4, AC = 7 et l'angle BAC mesure 60°. Calculer BC.
+- cg-008 : Quelle ville est la principale métropole du Bénin ? → Dans quelle ville béninoise se trouve le siège du gouvernement ?
+- cg-027 : En quelle année les palais royaux d’Abomey ont-ils été inscrits au patrimoine mondial ? → En quelle année les palais royaux d'Abomey ont-ils été inscrits sur la liste du patrimoine mondial de l'UNESCO ?
+- cg-090 : Quel continent traverse à la fois l’équateur et le méridien de Greenwich ? → Quel continent est traversé à la fois par l'équateur et le méridien de Greenwich ?
+- cg-129 : Quel insecte produit le miel ? → Quel insecte domestiqué par les apiculteurs produit le miel ?
+- cg-175 : Quelle est l’unité SI de l’intensité électrique ? → Quelle est l'unité SI de l'intensité du courant électrique ?
+- cg-187 : Quel mot remplace un nom dans une phrase ? → Quelle classe grammaticale peut remplacer un nom ou un groupe nominal ?
+- cg-193 : Qui a écrit les Fables célèbres mettant en scène des animaux ? → Quel auteur français du XVIIe siècle a écrit Le Corbeau et le Renard ?
+- cg-246 : Dans quel sport utilise-t-on un panier et un ballon ? → Dans quel sport collectif marque-t-on en lançant un ballon dans un panier suspendu ?
+- cg-251 : Dans quel sport professionnel utilise-t-on souvent un ring ? → Dans quel sport de combat les adversaires s'affrontent-ils sur un ring principalement à coups de poing ?
+- cg-299 : Quel était le vrai nom d’Hergé ? → Quels étaient le prénom et le nom de naissance de l'auteur de Tintin, connu sous le pseudonyme Hergé ? Réponse : Georges Remi. → Georges Remi (Georges Prosper Remi).
