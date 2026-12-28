@@ -14,6 +14,8 @@ export const LEVELS:Record<Level,string>={F:'Fondamentaux',M:'Maîtrise',D:'Déf
 export const RUBRICS=['F','M','D','cg'] as const;
 export type Rubric=typeof RUBRICS[number];
 export const RUBRIC_INFO:Record<Rubric,{label:string;time:number;points:number;count:number;max:number}>={F:{label:'Fondamentaux',time:10,points:10,count:10,max:100},M:{label:'Maîtrise',time:20,points:20,count:9,max:180},D:{label:'Défis',time:30,points:30,count:4,max:120},cg:{label:'Culture générale',time:15,points:10,count:10,max:100}};
+// Le challenge individuel inclut 15 secondes pour lire et saisir la réponse.
+export const studentChallengeTime=(r:Rubric)=>RUBRIC_INFO[r].time+15;
 export type RecordProgress={questionId:string;rating:Rating;attempts:number;correctAttempts:number;lastReviewed:number;nextReview:number};
 export type Attempt={id:string;answer:string;correct:boolean;points:number;max:number;rubric:Rubric;manual?:boolean};
 export type History={id:string;date:number;mode:'quiz'|'challenge';attempts:Attempt[]};
