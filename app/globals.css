@@ -13,3 +13,17 @@
 .admin-announcement{max-width:760px;margin:20px auto;padding:clamp(20px,4vw,36px);display:grid;gap:20px}.admin-announcement h2{font-size:clamp(26px,5vw,38px);line-height:1.2}.admin-announcement .level-tag{justify-self:start}.admin-announcement-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admin-announcement-stats>div,.admin-announcement-starter{border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 15%,transparent);border-radius:14px;padding:14px;display:grid;gap:6px}.admin-announcement small{opacity:.75}.admin-announcement-stats strong{font-size:24px}.admin-announcement ul{list-style:disc;padding-left:22px;display:grid;gap:10px}.admin-announcement .btn{width:100%}
 
 .admin-delete-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px;margin-bottom:14px}.admin-delete-tools label{display:flex;align-items:center;gap:8px;font-size:13px}.admin-delete-tools>span{font-size:13px;color:var(--muted)}.admin-delete-tools .btn,.admin-delete-actions .btn{width:auto;min-height:40px}.admin-managed-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}.admin-managed-match{flex:1;min-width:0}.admin-managed-row input,.admin-delete-tools input{width:18px;height:18px;flex-shrink:0;accent-color:#64748b}.admin-delete-icon{color:#c24141;flex-shrink:0}.admin-delete-confirm{padding:18px;margin-bottom:16px;border:1px solid #c24141}.admin-delete-confirm p{margin:8px 0;font-size:14px}.admin-delete-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.admin-delete-actions .primary{background:#b91c1c;color:white}@media(max-width:480px){.admin-managed-row{gap:5px}.admin-managed-row .admin-match-list button{padding:10px;gap:6px}.admin-managed-row .quick-icon{display:none}.admin-delete-tools .btn{width:100%}}
+
+/* Sélection et confirmation du remplacement de question */
+.admin-replacement-dialog{position:fixed;inset:0;margin:auto;color:var(--ink);width:min(690px,calc(100% - 28px));max-height:calc(100dvh - 28px);gap:12px;overflow-y:auto;overscroll-behavior:contain}
+.admin-replacement-dialog:not([open]){display:none}
+.admin-replacement-dialog::backdrop{background:#101a2a99}
+.admin-replacement-dialog header .helper,.admin-replacement-dialog .helper{margin:0}
+.admin-replacement-current{display:grid;gap:5px;padding:12px;border-radius:12px;background:var(--bg);overflow-wrap:anywhere}
+.admin-replacement-dialog .admin-replace-list{min-height:0;max-height:44dvh;flex:0 1 auto}
+.admin-replacement-dialog .admin-option-question{grid-template-columns:minmax(0,1fr) auto}
+.admin-replacement-dialog .admin-option-question>small{grid-row:auto;grid-column:1;overflow-wrap:anywhere}
+.admin-replacement-dialog .admin-option-question svg{grid-column:2;grid-row:1/span 3}
+.admin-replacement-confirm{display:grid;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px}
+.admin-replacement-actions{display:flex;flex-wrap:wrap;gap:8px}
+.admin-replacement-actions .btn{flex:1 1 200px}

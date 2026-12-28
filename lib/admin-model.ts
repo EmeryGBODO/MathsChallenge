@@ -4,7 +4,7 @@ export const PLAYERS=['4e','2c'] as const;
 export type Player=ProfileId;
 export type Turn={id:string;player:Player;questionId:string;points:number|null;shared?:boolean;buzzer?:Player;failed?:Player};
 export type MatchStatus='draft'|'running'|'completed';
-export type Match={id:string;name:string;players:Record<Player,string>;createdAt:number;startedAt:number|null;finishedAt:number|null;status:MatchStatus;turns:Turn[]};
+export type Match={id:string;name:string;players:Record<Player,string>;createdAt:number;startedAt:number|null;finishedAt:number|null;status:MatchStatus;turns:Turn[];discardedQuestionIds?:string[]};
 export type Pin={salt:string;hash:string};
 export type AdminData={version:1;pin:Pin|null;matches:Match[]};
 export const emptyAdmin=():AdminData=>({version:1,pin:null,matches:[]});
@@ -36,16 +36,19 @@ export function createMatch(name:string,players:Record<Player,string>,matches:Ma
  for(const l of levels)for(const q of pick(QUESTIONS.filter(q=>q.bank==='cg'&&q.level===l),desiredCG[l],used,current))turns.push({id:id(),player:starter,questionId:q.id,points:null,shared:true});
  return {id:id(),name:name.trim()||'Maths Challenge',players:{'4e':players['4e'].trim()||PROFILES['4e'].label,'2c':players['2c'].trim()||PROFILES['2c'].label},createdAt:Date.now(),startedAt:null,finishedAt:null,status:'draft',turns};
 }
+export const canReplaceQuestion=(m:Match,t:Turn)=> (m.status==='draft'||m.status==='running')&&t.points===null;
 export function replacementPool(m:Match,turn:Turn,matches:Match[]):Question[]{
- const original=turnQuestion(turn),other=new Set(m.turns.map(t=>t.questionId)),used=usedQuestions(matches,m.id);
- return QUESTIONS.filter(q=>q.bank===original.bank&&q.level===original.level&&!other.has(q.id)).sort((a,b)=>Number(used.has(a.id))-Number(used.has(b.id))||a.number-b.number);
+ if(!canReplaceQuestion(m,turn))return [];
+ const original=turnQuestion(turn),other=new Set([...m.turns.map(t=>t.questionId),...(m.discardedQuestionIds??[])]),used=usedQuestions(matches,m.id);
+ return QUESTIONS.filter(q=>q.bank===original.bank&&q.level===original.level&&!other.has(q.id)).sort((a,b)=>Number(b.chapter===original.chapter)-Number(a.chapter===original.chapter)||Number(used.has(a.id))-Number(used.has(b.id))||a.number-b.number);
 }
 export function replaceQuestion(m:Match,turnId:string,questionId:string):Match{
- if(m.status!=='draft')return m;
  const t=m.turns.find(t=>t.id===turnId);
- const q=BY_ID.get(questionId);
- if(!t||!q||!replacementPool(m,t,[]).some(v=>v.id===q.id))return m;
- return {...m,turns:m.turns.map(v=>v.id===turnId?{...v,questionId}:v)};
+ if(!t||!canReplaceQuestion(m,t)||!replacementPool(m,t,[]).some(v=>v.id===questionId))return m;
+ const {buzzer,failed,...rest}=t;
+ const result:Match={...m,turns:m.turns.map(v=>v.id===turnId?{...rest,questionId}:v)};
+ if(m.status==='running')result.discardedQuestionIds=[...(m.discardedQuestionIds??[]),t.questionId];
+ return result;
 }
 export function startMatch(m:Match,now=Date.now()):Match{return m.status==='draft'?{...m,status:'running',startedAt:now}:m}
 export const otherPlayer=(p:Player):Player=>p==='4e'?'2c':'4e';
@@ -76,6 +79,7 @@ export function validMatch(x:unknown):x is Match{
  if(typeof m.id!=='string'||!m.id||typeof m.name!=='string'||!m.name||!m.players||!PLAYERS.every(p=>typeof m.players[p]==='string'&&m.players[p].trim())||!Number.isFinite(m.createdAt)||!['draft','running','completed'].includes(m.status)||!Array.isArray(m.turns)||![56,66].includes(m.turns.length))return false;
  if(m.status==='draft'&&(m.startedAt!==null||m.finishedAt!==null)||m.status==='running'&&(!Number.isFinite(m.startedAt)||m.finishedAt!==null)||m.status==='completed'&&(!Number.isFinite(m.startedAt)||!Number.isFinite(m.finishedAt)))return false;
  if(new Set(m.turns.map(t=>t?.id)).size!==m.turns.length||new Set(m.turns.map(t=>t?.questionId)).size!==m.turns.length)return false;
+ if(m.discardedQuestionIds!==undefined){const current=new Set(m.turns.map(t=>t?.questionId));if(!Array.isArray(m.discardedQuestionIds)||new Set(m.discardedQuestionIds).size!==m.discardedQuestionIds.length||m.discardedQuestionIds.some(id=>typeof id!=='string'||!BY_ID.has(id)||current.has(id)))return false;}
  const legacy=m.turns.length===66;const starter=m.turns[0]?.player;
  for(const [i,t] of m.turns.entries()){
   if(!t||typeof t.id!=='string'||!PLAYERS.includes(t.player))return false;
