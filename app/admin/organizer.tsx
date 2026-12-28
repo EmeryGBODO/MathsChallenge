@@ -11,7 +11,39 @@ const BankName:Record<Bank,string>={'4e':'Quatrième','2c':'Seconde C','cg':'Cul
 type Page='dashboard'|'generate'|'match'|'live'|'history'|'bank'|'settings';
 const NAV=[{id:'dashboard',name:'Tableau de bord',Icon:LayoutDashboard},{id:'generate',name:'Nouveau match',Icon:Plus},{id:'history',name:'Mes matchs',Icon:History},{id:'bank',name:'Questions',Icon:BookOpen},{id:'settings',name:'Paramètres',Icon:Settings}] as const;
 const slug=(s:string)=>normalize(s);
-function Logo(){return <div className="brand"><span className="brand-mark">M</span><span>Maths<span className="brand-accent">Challenge</span></span></div>}
+function Logo({onHome}:{onHome?:()=>void}={}){
+ const visual=<><span className="brand-mark">M</span><span>Maths<span className="brand-accent">Challenge</span></span></>;
+ return onHome?<button type="button" className="brand brand-home" aria-label="Maths Challenge – Tableau de bord" onClick={onHome}>{visual}</button>:<div className="brand">{visual}</div>
+}
+const isNavActive=(page:Page,id:Page)=>page===id||id==='history'&&(page==='match'||page==='live');
+function OrganizerNav({page,onNavigate}:{page:Page;onNavigate:(p:Page)=>void}){
+ return <nav aria-label="Navigation organisateur">{NAV.map(({id,name,Icon})=>{const active=isNavActive(page,id);return <button type="button" key={id} className={'nav-item '+(active?'active':'')} aria-current={active?'page':undefined} onClick={()=>onNavigate(id)}><Icon size={21}/><span>{name}</span></button>})}</nav>
+}
+function OrganizerFooter({onLock}:{onLock:()=>void}){
+ return <div className="sidebar-footer"><button type="button" className="nav-item" onClick={onLock}><LockKeyhole size={19}/> Verrouiller</button><a className="nav-item" href="/"><LogOut size={19}/> Espace élève</a></div>
+}
+function OrganizerDrawer({page,onNavigate,onHome,onLock,onClose}:{page:Page;onNavigate:(p:Page)=>void;onHome:()=>void;onLock:()=>void;onClose:()=>void}){
+ const dialog=useRef<HTMLDialogElement>(null),closeButton=useRef<HTMLButtonElement>(null);
+ const close=()=>{if(dialog.current?.open)dialog.current.close();onClose()};
+ useEffect(()=>{
+  const element=dialog.current;if(!element)return;
+  const desktop=window.matchMedia('(min-width: 761px)');
+  if(desktop.matches){onClose();return}
+  const previousOverflow=document.documentElement.style.overflow;
+  document.documentElement.style.overflow='hidden';
+  if(!element.open)element.showModal();
+  closeButton.current?.focus({preventScroll:true});
+  const resize=()=>{if(desktop.matches){if(element.open)element.close();onClose()}};
+  desktop.addEventListener('change',resize);
+  return()=>{desktop.removeEventListener('change',resize);document.documentElement.style.overflow=previousOverflow;if(element.open)element.close()};
+ },[onClose]);
+ return <dialog ref={dialog} className="organizer-drawer" id="organizer-drawer" aria-labelledby="organizer-drawer-title" onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target!==e.currentTarget)return;const bounds=e.currentTarget.getBoundingClientRect();if(e.clientX<bounds.left||e.clientX>bounds.right||e.clientY<bounds.top||e.clientY>bounds.bottom)close()}}>
+  <div className="organizer-drawer-header"><Logo onHome={()=>{close();onHome()}}/><button ref={closeButton} type="button" className="icon-btn" aria-label="Fermer le menu" onClick={close}><X size={22}/></button></div>
+  <div className="admin-sidebar-label" id="organizer-drawer-title"><ShieldCheck size={17}/> Organisateur</div>
+  <OrganizerNav page={page} onNavigate={p=>{close();onNavigate(p)}}/>
+  <OrganizerFooter onLock={()=>{close();onLock()}}/>
+ </dialog>
+}
 function Button({children,onClick,kind='primary',disabled=false,type='button'}:{children:React.ReactNode;onClick?:()=>void;kind?:string;disabled?:boolean;type?:'button'|'submit'}){return <button type={type} className={'btn '+kind} onClick={onClick} disabled={disabled}>{children}</button>}
 function Header({title,sub,back}:{title:string;sub?:string;back?:()=>void}){return <header className="page-heading">{back&&<button className="icon-btn back" aria-label="Retour" onClick={back}><ArrowLeft size={21}/></button>}<div><h1>{title}</h1>{sub&&<p>{sub}</p>}</div></header>}
 function Status({m}:{m:Match}){return <span className={'organizer-status '+m.status}>{matchStatusLabel[m.status]}</span>}
@@ -60,6 +92,8 @@ export default function Organizer(){
  useEffect(()=>{if(!deadline)return;const tick=()=>{const left=Math.max(0,deadline-Date.now());setRemaining(left);if(left===0)setDeadline(null)};tick();const t=setInterval(tick,100);return()=>clearInterval(t)},[deadline]);
  useEffect(()=>{if(turn){setDeadline(null);setRemaining(turnTime(turn)*1000);setCustom(turn.points===null?'':String(turn.points))}},[turn?.id,turn?.questionId]);
  const go=(p:Page)=>{if(page==='live')setDeadline(null);setReplaceId('');setMenu(false);setPage(p)};
+ const closeMenu=useCallback(()=>setMenu(false),[]);
+ const goHome=()=>{go('dashboard');if(page==='dashboard')window.scrollTo({top:0,behavior:'instant'})};
  const openMatch=(m:Match)=>{setMatchId(m.id);setFilterPlayer('all');setFilterRubric('all');setReplaceId('');go('match')};
  const openLive=(m:Match)=>{if(m.status==='completed')return;const started=startMatch(m);if(started!==m)update(m.id,()=>started);setMatchId(m.id);setSummary(null);const i=m.turns.findIndex(t=>t.points===null);setCursor(i<0?m.turns.length-1:i);setAnnouncement(i>=0?turnRubric(m.turns[i]):null);if(i<0)setSummary(turnRubric(m.turns[m.turns.length-1]));else if(i>0&&turnRubric(m.turns[i-1])!==turnRubric(m.turns[i])&&m.turns.filter(t=>turnRubric(t)===turnRubric(m.turns[i-1])).every(t=>t.points!==null))setSummary(turnRubric(m.turns[i-1]));setDeadline(null);setRemaining(turnTime(m.turns[i<0?m.turns.length-1:i])*1000);setCustom('');go('live')};
  const unlock=async(e:React.FormEvent)=>{e.preventDefault();if(pinBusy||loadError)return;setPinBusy(true);setPinError('');try{if(!/^\d{4,8}$/.test(pin))throw new Error('Saisis un code de 4 à 8 chiffres.');if(!ref.current.pin){if(pin!==pin2)throw new Error('Les deux codes ne correspondent pas.');const p=await createPin(pin),next={...ref.current,pin:p};await saveAdmin(next);ref.current=next;setData(next)}else if(!await checkPin(pin,ref.current.pin))throw new Error('Code incorrect.');setUnlocked(true);setPin('');setPin2('');setPage('dashboard')}catch(e){setPinError(e instanceof Error?e.message:'Impossible de vérifier le code.')}finally{setPinBusy(false)}};
@@ -101,5 +135,5 @@ export default function Organizer(){
  }
  else if(page==='settings')content=<><Header title="Paramètres organisateur" sub="Gère ton accès et conserve une copie de tes matchs."/><section className="card admin-form"><h2>Sauvegarde des matchs</h2><p className="helper">Les matchs restent sur ce navigateur. Une copie te permet de les retrouver sur un autre appareil.</p><Button onClick={saveBackup}><Download size={19}/> Sauvegarder mes matchs</Button><Button kind="secondary" onClick={()=>importRef.current?.click()}><History size={19}/> Récupérer mes matchs</Button><input type="file" accept=".json,application/json" hidden ref={importRef} onChange={importBackup}/></section><form className="card admin-form admin-pin-form" onSubmit={changePin}><h2>Modifier mon code</h2>{[{title:'Code actuel',v:oldPin,set:setOldPin},{title:'Nouveau code (4 à 8 chiffres)',v:newPin,set:setNewPin},{title:'Confirmer le nouveau code',v:newPin2,set:setNewPin2}].map(f=><label key={f.title}>{f.title}<input type="password" maxLength={8} inputMode="numeric" required value={f.v} onChange={e=>f.set(e.target.value.replace(/\D/g,''))}/></label>)}<Button type="submit" kind="secondary">Modifier le code</Button><p className="helper">Le code est local et ne constitue pas une authentification serveur.</p></form></>;
  else content=<div className="card empty"><h2>Aucun match sélectionné</h2><Button onClick={()=>go('history')}>Mes matchs</Button></div>;
- return <div className="app-shell organizer-shell"><aside className="sidebar organizer-sidebar"><Logo/><div className="admin-sidebar-label"><ShieldCheck size={17}/> ORGANISATEUR</div><nav aria-label="Navigation organisateur">{NAV.map(({id,name,Icon})=><button key={id} className={'nav-item '+(page===id||id==='history'&&['match','live'].includes(page)?'active':'')} onClick={()=>go(id)}><Icon size={22}/><span>{name}</span></button>)}</nav><div className="sidebar-footer"><button className="nav-item" onClick={lock}><LockKeyhole size={19}/> Verrouiller</button><a className="nav-item" href="/"><LogOut size={19}/> Espace élève</a></div></aside><main className="main admin-main"><div className="admin-mobile-bar"><Logo/><button className="icon-btn" onClick={()=>setMenu(v=>!v)} aria-label="Menu organisateur"><Menu size={23}/></button></div>{menu&&<nav className="card admin-mobile-menu" aria-label="Menu organisateur">{NAV.map(({id,name,Icon})=><button className="nav-item" key={id} onClick={()=>go(id)}><Icon size={19}/>{name}</button>)}<button className="nav-item" onClick={lock}><LockKeyhole size={18}/> Verrouiller</button><a href="/" className="nav-item"><LogOut size={18}/> Espace élève</a></nav>}{error&&<div className="warning" role="alert"><AlertCircle size={19}/>{error}</div>}{content}{match&&replacementTarget&&canReplaceQuestion(match,replacementTarget)&&(page==='match'||page==='live')&&<ReplacementDialog key={replacementTarget.id} m={match} turn={replacementTarget} matches={data.matches} onClose={()=>setReplaceId('')} onConfirm={confirmReplacement}/>}<footer className="footer">Maths Challenge · Espace organisateur</footer></main>{notice&&<div className="toast" role="status">{notice}<button className="icon-btn" aria-label="Fermer" onClick={()=>setNotice('')}><X size={18}/></button></div>}</div>
+ return <div className="app-shell organizer-shell"><aside className="sidebar organizer-sidebar"><Logo onHome={goHome}/><div className="admin-sidebar-label"><ShieldCheck size={17}/> ORGANISATEUR</div><OrganizerNav page={page} onNavigate={go}/><OrganizerFooter onLock={lock}/></aside><main className="main admin-main"><div className="admin-mobile-bar"><Logo onHome={goHome}/><button type="button" className="icon-btn organizer-menu-trigger" onClick={()=>setMenu(true)} aria-label="Ouvrir le menu organisateur" aria-haspopup="dialog" aria-expanded={menu} aria-controls={menu?'organizer-drawer':undefined}><Menu size={23}/></button></div>{error&&<div className="warning" role="alert"><AlertCircle size={19}/>{error}</div>}{content}{match&&replacementTarget&&canReplaceQuestion(match,replacementTarget)&&(page==='match'||page==='live')&&<ReplacementDialog key={replacementTarget.id} m={match} turn={replacementTarget} matches={data.matches} onClose={()=>setReplaceId('')} onConfirm={confirmReplacement}/>}<footer className="footer">Maths Challenge · Espace organisateur</footer></main>{menu&&<OrganizerDrawer page={page} onNavigate={go} onHome={goHome} onLock={lock} onClose={closeMenu}/>} {notice&&<div className="toast" role="status">{notice}<button className="icon-btn" aria-label="Fermer" onClick={()=>setNotice('')}><X size={18}/></button></div>}</div>
 }
